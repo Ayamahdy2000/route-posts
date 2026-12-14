@@ -78,7 +78,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: "/route",
+    basename: "/route-posts",
   },
 );
 
