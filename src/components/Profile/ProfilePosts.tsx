@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Spinner } from "@heroui/react";
 import { getPosts } from "../../services/posts.services";
 import type { Post } from "../../types/posts.types";
 import PostCard from "../PostCard/PostCard";
-import { useNavigate } from "react-router";
 import CreatePost from "../CreatePost/CreatePost";
 import PostCardSkeleton from "../PostCard/PostCardSkeleton";
 function ProfilePosts() {
@@ -14,7 +12,6 @@ function ProfilePosts() {
   const pageRef = useRef(0);
   const isLoadingRef = useRef(false);
   const hasMoreRef = useRef(true);
-  const navigate = useNavigate();
   const fetchPosts = useCallback(async () => {
     if (isLoadingRef.current || !hasMoreRef.current) return;
 

@@ -24,11 +24,9 @@ import {
 import { login } from "../../services/auth.services.ts";
 import { isAxiosError } from "axios";
 import { Bounce,  toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 function Login() {
   const [isLoading, setLoading] = useState(false);
-  const navigate = useNavigate();
   const { setToken } = useContext(AuthContext);
   const {
     register,

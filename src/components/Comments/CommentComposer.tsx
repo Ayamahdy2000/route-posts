@@ -11,7 +11,7 @@ type CommentFormValues = {
 
 type CommentComposerProps = {
   user: PostUser;
-  onSubmit: (content: string, image?: File) => void;
+  onSubmit?: (content: string, image?: File) => void;
 };
 
 function CommentComposer({ user, onSubmit }: CommentComposerProps) {
@@ -45,10 +45,12 @@ function CommentComposer({ user, onSubmit }: CommentComposerProps) {
   };
 
   const submitComment = ({ content }: CommentFormValues) => {
-    s;
-    onSubmit(content, selectedImage ?? undefined);
-    reset();
-    clearSelectedImage();
+   if (!onSubmit) {
+     return;
+   }
+   onSubmit(content, selectedImage ?? undefined);
+   reset();
+   clearSelectedImage();
   };
 
   return (

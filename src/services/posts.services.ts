@@ -45,10 +45,12 @@ export const deletePost = async (postId: string) => {
 export const createPost = async (
   body: string,
   privacy: PostPrivacy,
+  media: File[],
 ) => {
   const formData = new FormData();
   formData.append("body", body);
   formData.append("privacy", privacy);
+  media.forEach((file) => formData.append("media", file));
   const response = await api.post(`/posts`, formData);
   return response.data;
 };

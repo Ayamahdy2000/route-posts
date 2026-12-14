@@ -60,7 +60,8 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
   const [numberOfComments, setNumOfComments] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(false);
   const [liked, setLiked] = useState<boolean>(false);
-  const currentUserId = JSON.parse(localStorage.getItem("user"))?._id;
+  const storedUser = localStorage.getItem("user");
+const currentUserId = storedUser ? JSON.parse(storedUser)._id : null;
 
   const navigate = useNavigate();
   const {
@@ -101,7 +102,7 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
       setLoading(true);
       const data = await getLikesByPostId(post.id, pageNumber);
       setLikes(data.data.likes);
-      setLiked(data.data.likes.some((like) => like._id === currentUserId));
+      setLiked(data.data.likes.find((like : PostLikes) => like._id === currentUserId)? true : false);
     } catch (error) {
       console.error("Failed to fetch likes:", error);
     } finally {

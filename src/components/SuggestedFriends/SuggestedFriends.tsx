@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@heroui/react";
 import SuggestedUserSkeleton from "./SuggestedUserSkeleton";
-import { PersonPlus, Persons } from "@gravity-ui/icons";
+import {  Persons } from "@gravity-ui/icons";
 import SearchPeople from "../Search/Search";
 import { getSuggestedUsers } from "../../services/followers.services";
 import type { SuggestedUser } from "../../types/user.types";

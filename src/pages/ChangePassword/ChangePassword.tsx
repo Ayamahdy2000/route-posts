@@ -41,7 +41,7 @@ function ChangePassword() {
   const handlePress = async (data: ChangePasswordFormData) => {
     try {
       setLoading(true);
-      const response = await changePassword(data);
+      await changePassword(data);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       toast.success("Password Changed", {

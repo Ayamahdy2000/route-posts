@@ -1,14 +1,10 @@
 import { useLocation } from "react-router-dom";
 import { toast, Bounce } from "react-toastify";
-import { Tabs } from "@heroui/react";
-import { Sparkles, Book, Globe, BookmarkFill } from "@gravity-ui/icons";
 import CreatePost from "../../components/CreatePost/CreatePost";
 import PostCard from "../../components/PostCard/PostCard";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Spinner } from "@heroui/react";
 import { getAllPosts } from "../../services/posts.services";
 import type { Post } from "../../types/posts.types";
-import { useNavigate } from "react-router";
 import SuggestedFriends from "../../components/SuggestedFriends/SuggestedFriends";
 import PostCardSkeleton from "../../components/PostCard/PostCardSkeleton";
 function Feeds() {
@@ -21,7 +17,6 @@ function Feeds() {
   const pageRef = useRef(0);
   const isLoadingRef = useRef(false);
   const hasMoreRef = useRef(true);
-  const navigate = useNavigate();
   const fetchPosts = useCallback(async () => {
     if (isLoadingRef.current || !hasMoreRef.current) return;
 

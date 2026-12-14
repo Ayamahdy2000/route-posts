@@ -1,8 +1,6 @@
 
-import { Button } from "@heroui/react";
 import { NavLink } from "react-router-dom";
-import { ArrowLeft, House } from "@gravity-ui/icons";
-import { Link } from "react-router-dom";
+import { House } from "@gravity-ui/icons";
 
  function NotFound() {
   return (
@@ -17,7 +15,7 @@ import { Link } from "react-router-dom";
           </div>
 
           <div className="absolute -top-2 -right-3 w-12 h-12 bg-brand-900 rounded-2xl flex items-center justify-center rotate-12 shadow-lg shadow-brand-200">
-            <House className="text-white" size={24} />
+            <House className="text-white size-24"  />
           </div>
 
           <div className="absolute -bottom-1 -left-3 w-8 h-8 rounded-full bg-amber-300" />
@@ -40,11 +38,10 @@ import { Link } from "react-router-dom";
         {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <NavLink
-            as={Link}
             to="/feeds"
             className="w-full flex gap-1 items-center justify-center sm:w-auto bg-brand-900 hover:bg-brand-800 text-white font-semibold rounded-xl px-6 h-12"
           >
-            <House size={18} />
+            <House className="text-white size-18" />
             Back to Home
           </NavLink>
 

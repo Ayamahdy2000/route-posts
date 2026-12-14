@@ -3,17 +3,13 @@ import ProfileInfo from "../../components/Profile/ProfileInfo";
 import surface from "../../assets/images/surface.jfif";
 import { useEffect, useState } from "react";
 import { GetProfile } from "../../services/profile.services";
-import { Spinner } from "@heroui/react";
 import type { User } from "../../types/user.types";
-import type { Post } from "../../types/posts.types";
 import { updateImage } from "../../services/profile.services";
 import { isAxiosError } from "axios";
 import { Bounce, ToastContainer, toast } from "react-toastify";
 import ProfileHeader from "../../components/Profile/ProfileHeader";
 function Profile() {
-  const addPost = (post: Post) => {
-    console.log("Post added:", post);
-  };
+ 
   const [user, setUser] = useState<User | null>(null);
 
   const fetchUser = async () => {
@@ -25,7 +21,7 @@ function Profile() {
   }, []);
   const handleImageUpload = async (file: File) => {
     try {
-      const response = await updateImage(file);
+      await updateImage(file);
       toast.success("Image Changed", {
         position: "top-right",
         autoClose: 5000,
