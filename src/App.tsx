@@ -17,57 +17,70 @@ import PostPage from "./pages/Posts/Post.tsx";
 import AppProtectedRoutes from "./protected-routes/AppProtectedRoutes.tsx";
 import AuthProtectedRoutes from "./protected-routes/AuthProtectedRoutes.tsx";
 
-const router = createBrowserRouter([
-  {
-    path: "/auth",
-    element: <AuthProtectedRoutes><AuthLayout /></AuthProtectedRoutes>,
-    children: [
-      {
-        index: true,
-        element: <Navigate to="login" replace />,
-      },
-      {
-        path: "login",
-        element: <Login />,
-      },
-      {
-        path: "signup",
-        element: <SignUp />,
-      },
-    ],
-  },
-  {
-    path: "/",
-    element:<AppProtectedRoutes><MainLayout /></AppProtectedRoutes>,
-    children: [
+const router = createBrowserRouter(
+  [
+    {
+      path: "/auth",
+      element: (
+        <AuthProtectedRoutes>
+          <AuthLayout />
+        </AuthProtectedRoutes>
+      ),
+      children: [
         {
-        index: true,
-        element: <Navigate to="feeds" replace />,
-      },
-      {
-        path: "feeds",
-        element: <Feeds />,
-      },
-      {
-        path: "profile",
-        element: <Profile />,
-      },
-      
-      {
-        path:"posts/:postId",
-        element: <PostPage />,
-      },
-      {
-        path: "change-password",
-        element: <ChangePassword />,
-      },
-      {
-        path:"*",
-        element: <NotFound />,
-      }
-    ],
+          index: true,
+          element: <Navigate to="login" replace />,
+        },
+        {
+          path: "login",
+          element: <Login />,
+        },
+        {
+          path: "signup",
+          element: <SignUp />,
+        },
+      ],
+    },
+    {
+      path: "/",
+      element: (
+        <AppProtectedRoutes>
+          <MainLayout />
+        </AppProtectedRoutes>
+      ),
+      children: [
+        {
+          index: true,
+          element: <Navigate to="feeds" replace />,
+        },
+        {
+          path: "feeds",
+          element: <Feeds />,
+        },
+        {
+          path: "profile",
+          element: <Profile />,
+        },
+
+        {
+          path: "posts/:postId",
+          element: <PostPage />,
+        },
+        {
+          path: "change-password",
+          element: <ChangePassword />,
+        },
+        {
+          path: "*",
+          element: <NotFound />,
+        },
+      ],
+    },
+  ],
+  {
+    basename: "/route",
   },
-]);
+);
 
 function App() {
   return (
