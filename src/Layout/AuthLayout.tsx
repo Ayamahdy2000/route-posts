@@ -14,7 +14,7 @@ function AuthLayout() {
       >
         <div className="pointer-events-none absolute inset-0 bg-brand-950/35" />
         <img src={route} alt="Route" className="h-8 brightness-0 invert" />
-        <div className="flex flex-col justify-center  h-full absolute inset-0 z-10 px-8 mt-16 lg:mt-0 pb-16 lg:pb-0">
+        <div className="flex flex-col justify-center  h-full lg:absolute inset-0 z-10 px-8 mt-16 lg:mt-0 pb-16 lg:pb-0">
           <div className="text-brand-300 font-google-bold border-brand-300 mb-4 inline-block w-max text-white rounded-full border px-3 py-1 text-sm ">
             <span className="bg-brand-400 rounded-full w-2 h-2 inline-block mr-2 animate-ping "></span>{" "}
             48.2k exploring now
