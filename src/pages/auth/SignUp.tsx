@@ -16,7 +16,9 @@ import {
   Spinner,
   FieldError,
 } from "@heroui/react";
-import { useState } from "react";
+import { AuthContext } from "../../context/AuthContext.tsx";
+
+import { useState, useContext } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod/src/index.js";
 import {
@@ -26,10 +28,10 @@ import {
 import { signUp } from "../../services/auth.services.ts";
 import { isAxiosError } from "axios";
 import { Bounce, toast } from "react-toastify";
-import { useNavigate, Link } from "react-router-dom";
+import {  Link } from "react-router-dom";
 function SignUp() {
   const [isLoading, setLoading] = useState(false);
-  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -53,15 +55,15 @@ function SignUp() {
   const rePasswordValue = watch("rePassword");
   const [showPassword, setShowPassword] = useState(false);
   const [showRePassword, setShowRePassword] = useState(false);
+  const { setToken } = useContext(AuthContext);
+
   const handlePress = async (data: SignUpFormData) => {
     try {
       setLoading(true);
       const response = await signUp(data);
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
-      navigate("/feeds", {
-        state: { from: "signup" },
-      });
+      setToken(response.data.token);
     } catch (error) {
       if (isAxiosError(error)) {
         toast.error(error.response?.data.message, {
