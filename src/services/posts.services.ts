@@ -1,5 +1,4 @@
 import api from "./api.services";
-import type { PostPrivacy } from "../types/posts.types";
 
 export const getPosts = async (only: String, page: number) => {
   const response = await api.get(

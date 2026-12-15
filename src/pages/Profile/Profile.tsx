@@ -1,18 +1,19 @@
 import ProfilePosts from "../../components/Profile/ProfilePosts";
 import ProfileInfo from "../../components/Profile/ProfileInfo";
 import surface from "../../assets/images/surface.jfif";
-import { useEffect, useState, useContext } from "react";
+import {  useContext } from "react";
 import { UserDataContext } from "../../context/UserDataContext.tsx";
 import { updateImage } from "../../services/profile.services";
 import { isAxiosError } from "axios";
 import { Bounce, ToastContainer, toast } from "react-toastify";
 import ProfileHeader from "../../components/Profile/ProfileHeader";
+import type { User } from "../../types/user.types"; 
 function Profile() {
   const { user, setUser } = useContext(UserDataContext);
   const handleImageUpload = async (file: File) => {
     try {
       const response = await updateImage(file);
-      setUser((prevUser) =>
+      setUser((prevUser : User | null) =>
         prevUser ? { ...prevUser, photo: response.data.photo } : null,
       );
       toast.success("Image Changed", {

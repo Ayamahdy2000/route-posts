@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Bounce, toast } from "react-toastify";
 
-import type { PostPrivacy, PostUser } from "../../types/posts.types";
+import type { PostPrivacy } from "../../types/posts.types";
 import {
   createPostSchema,
   type CreatePostFormValues,
@@ -66,7 +66,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
     event.target.value = "";
   };
 
-  const removeMedia = (index: number) => {
+  const removeMedia = () => {
     setMedia(null);
   };
 
@@ -182,23 +182,21 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
         )}
       </div>
 
-      {media && (
+      {mediaPreview && (
         <div className="relative mt-3 w-fit">
-          {media && (
-            <img
-              src={mediaPreview}
-              alt="Selected media"
-              className="max-h-64 max-w-full rounded-xl object-cover"
-            />
-          )}
+          <img
+            src={mediaPreview}
+            alt="Selected media"
+            className="max-h-64 max-w-full rounded-xl object-cover"
+          />
 
-          <button
+          <Button
             type="button"
-            onClick={removeMedia}
+            onPress={removeMedia}
             className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-black/70 text-white"
           >
             ×
-          </button>
+          </Button>
         </div>
       )}
 
@@ -222,7 +220,6 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
             />
           </label>
 
-          {/* Emoji picker */}
           <div className="flex items-center gap-1 text-sm text-slate-600">
             <EmojiPicker
               onEmojiSelect={(emoji) =>
@@ -237,7 +234,6 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
           </div>
         </div>
 
-        {/* Submit button */}
         <Button
           type="submit"
           isDisabled={isLoading}
