@@ -2,19 +2,19 @@ import route from "../../assets/images/route.svg";
 import { ArrowRightFromSquare, Magnifier, HouseFill } from "@gravity-ui/icons";
 import { Avatar, Dropdown, Label } from "@heroui/react";
 import { AuthContext } from "../../context/AuthContext.tsx";
+import { UserDataContext } from "../../context/UserDataContext.tsx";
 import { useNavigate } from "react-router-dom";
 import SearchPeople from "../Search/Search.tsx";
 import { useState, useContext } from "react";
 import { NavLink } from "react-router-dom";
 
 function Navbar() {
-  const user = JSON.parse(localStorage.getItem("user") || "{}");
   const navigate = useNavigate();
   const [openSearch, setOpenSearch] = useState(false);
   const { setToken } = useContext(AuthContext);
+  const {user} = useContext(UserDataContext);
   const handleLogout = () => {
     localStorage.removeItem("token");
-    localStorage.removeItem("user");
     setToken(null);
   };
 

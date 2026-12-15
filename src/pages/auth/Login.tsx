@@ -48,7 +48,6 @@ function Login() {
       setLoading(true);
       const response = await login(data);
       localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
       setToken(response.data.token);
       
     } catch (error) {

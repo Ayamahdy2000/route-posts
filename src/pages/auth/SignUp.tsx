@@ -62,7 +62,6 @@ function SignUp() {
       setLoading(true);
       const response = await signUp(data);
       localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
       setToken(response.data.token);
     } catch (error) {
       if (isAxiosError(error)) {

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Avatar, Button, ListBox, Select, Spinner } from "@heroui/react";
+import { UserDataContext } from "../../context/UserDataContext.tsx";
 import { PaperPlane, Picture } from "@gravity-ui/icons";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,12 +25,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
   const [media, setMedia] = useState<File | null>(null);
   const [mediaPreview, setMediaPreview] = useState<null | string>(null);
   const [isLoading, setIsLoading] = useState(false);
-
-  const storedUser = localStorage.getItem("user");
-
-  const user = storedUser
-    ? (JSON.parse(storedUser) as Partial<PostUser>)
-    : null;
+  const { user } = useContext(UserDataContext);
 
   const {
     register,

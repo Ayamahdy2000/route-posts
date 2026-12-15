@@ -1,27 +1,20 @@
 import ProfilePosts from "../../components/Profile/ProfilePosts";
 import ProfileInfo from "../../components/Profile/ProfileInfo";
 import surface from "../../assets/images/surface.jfif";
-import { useEffect, useState } from "react";
-import { GetProfile } from "../../services/profile.services";
-import type { User } from "../../types/user.types";
+import { useEffect, useState, useContext } from "react";
+import { UserDataContext } from "../../context/UserDataContext.tsx";
 import { updateImage } from "../../services/profile.services";
 import { isAxiosError } from "axios";
 import { Bounce, ToastContainer, toast } from "react-toastify";
 import ProfileHeader from "../../components/Profile/ProfileHeader";
 function Profile() {
- 
-  const [user, setUser] = useState<User | null>(null);
-
-  const fetchUser = async () => {
-    const user = await GetProfile();
-    setUser(user.data.user);
-  };
-  useEffect(() => {
-    fetchUser();
-  }, []);
+  const { user, setUser } = useContext(UserDataContext);
   const handleImageUpload = async (file: File) => {
     try {
-      await updateImage(file);
+      const response = await updateImage(file);
+      setUser((prevUser) =>
+        prevUser ? { ...prevUser, photo: response.data.photo } : null,
+      );
       toast.success("Image Changed", {
         position: "top-right",
         autoClose: 5000,
@@ -32,7 +25,6 @@ function Profile() {
         theme: "light",
         transition: Bounce,
       });
-      fetchUser();
     } catch (error) {
       if (isAxiosError(error)) {
         toast.error(error.response?.data.message, {
@@ -50,7 +42,7 @@ function Profile() {
     }
   };
   if (!user) {
-    return ;
+    return null;
   }
   return (
     <>
