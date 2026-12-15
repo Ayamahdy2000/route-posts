@@ -61,7 +61,7 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
   const [loading, setLoading] = useState<boolean>(false);
   const [liked, setLiked] = useState<boolean>(false);
   const storedUser = localStorage.getItem("user");
-const currentUserId = storedUser ? JSON.parse(storedUser)._id : null;
+  const currentUserId = storedUser ? JSON.parse(storedUser)._id : null;
 
   const navigate = useNavigate();
   const {
@@ -102,7 +102,11 @@ const currentUserId = storedUser ? JSON.parse(storedUser)._id : null;
       setLoading(true);
       const data = await getLikesByPostId(post.id, pageNumber);
       setLikes(data.data.likes);
-      setLiked(data.data.likes.find((like : PostLikes) => like._id === currentUserId)? true : false);
+      setLiked(
+        data.data.likes.find((like: PostLikes) => like._id === currentUserId)
+          ? true
+          : false,
+      );
     } catch (error) {
       console.error("Failed to fetch likes:", error);
     } finally {
@@ -183,7 +187,9 @@ const currentUserId = storedUser ? JSON.parse(storedUser)._id : null;
     if (!post) return;
 
     try {
-      await updatePost(post.id, body);
+      const formData = new FormData();
+      formData.append("body", body);
+      await updatePost(post.id, formData);
       setPostBody(body);
       setIsEditingPost(false);
       toast.success("Post updated successfully!", {

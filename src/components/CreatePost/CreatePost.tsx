@@ -16,13 +16,13 @@ import EmojiPicker from "../EmojiPicker/EmojiPicker";
 
 const privacyOptions: { id: PostPrivacy; label: string }[] = [
   { id: "public", label: "Public" },
-  { id: "followers", label: "Followers" },
-  { id: "onlyMe", label: "Only me" },
+  { id: "following", label: "Followers" },
+  { id: "only_me", label: "Only me" },
 ];
 
 function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
-  const [media, setMedia] = useState<File[]>([]);
-  const [mediaPreviews, setMediaPreviews] = useState<string[]>([]);
+  const [media, setMedia] = useState<File | null>(null);
+  const [mediaPreview, setMediaPreview] = useState<null | string>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const storedUser = localStorage.getItem("user");
@@ -48,48 +48,49 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
     },
   });
 
-  // Generate media previews
   useEffect(() => {
-    const previewUrls = media.map((file) => URL.createObjectURL(file));
+    if (!media) {
+      setMediaPreview(null);
+      return;
+    }
 
-    setMediaPreviews(previewUrls);
+    const previewUrl = URL.createObjectURL(media);
+    setMediaPreview(previewUrl);
 
-    return () => {
-      previewUrls.forEach((url) => URL.revokeObjectURL(url));
-    };
+    return () => URL.revokeObjectURL(previewUrl);
   }, [media]);
 
-  // Handle media selection
   const handleMediaChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []);
+    const file = event.target.files?.[0] ?? null;
 
-    if (files.length > 0) {
-      setMedia((currentFiles) => [...currentFiles, ...files]);
+    if (file) {
+      setMedia(file);
     }
 
     event.target.value = "";
   };
 
-  // Remove selected media
   const removeMedia = (index: number) => {
-    setMedia((currentFiles) =>
-      currentFiles.filter((_, itemIndex) => itemIndex !== index),
-    );
+    setMedia(null);
   };
 
-  // Submit post
   const submitPost = async (data: CreatePostFormValues) => {
     try {
       setIsLoading(true);
-
-      await createPost(data.body, data.privacy, media);
+      const formData = new FormData();
+      formData.append("body", data.body);
+      formData.append("privacy", data.privacy);
+      if (media) {
+        formData.append("image", media);
+      }
+      await createPost(formData);
 
       reset({
         body: "",
         privacy: data.privacy,
       });
 
-      setMedia([]);
+      setMedia(null);
 
       toast.success("Post created successfully!", {
         position: "top-right",
@@ -100,8 +101,6 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
 
       onPostCreated();
     } catch (error) {
-      console.error("Failed to create post:", error);
-
       toast.error("Failed to create post. Please try again.", {
         position: "top-right",
         autoClose: 5000,
@@ -133,7 +132,6 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
             {user?.name}
           </p>
 
-          {/* Privacy selection */}
           <Controller
             name="privacy"
             control={control}
@@ -172,7 +170,6 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
         </div>
       </div>
 
-      {/* Post content */}
       <div className="mt-4">
         <textarea
           aria-label="Write a post"
@@ -189,44 +186,23 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
         )}
       </div>
 
-      {/* Media previews */}
-      {media.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-3">
-          {media.map((file, index) => {
-            const previewUrl = mediaPreviews[index];
+      {media && (
+        <div className="relative mt-3 w-fit">
+          {media && (
+            <img
+              src={mediaPreview}
+              alt="Selected media"
+              className="max-h-64 max-w-full rounded-xl object-cover"
+            />
+          )}
 
-            if (!previewUrl) return null;
-
-            return (
-              <div
-                key={`${file.name}-${file.lastModified}-${index}`}
-                className="relative w-fit"
-              >
-                {file.type.startsWith("video/") ? (
-                  <video
-                    src={previewUrl}
-                    controls
-                    className="max-h-64 max-w-full rounded-xl"
-                  />
-                ) : (
-                  <img
-                    src={previewUrl}
-                    alt={file.name}
-                    className="max-h-64 max-w-full rounded-xl object-cover"
-                  />
-                )}
-
-                <button
-                  type="button"
-                  aria-label={`Remove ${file.name}`}
-                  onClick={() => removeMedia(index)}
-                  className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-black/70 text-lg leading-none text-white transition hover:bg-black"
-                >
-                  ×
-                </button>
-              </div>
-            );
-          })}
+          <button
+            type="button"
+            onClick={removeMedia}
+            className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-black/70 text-white"
+          >
+            ×
+          </button>
         </div>
       )}
 
@@ -243,8 +219,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
             <input
               id="post-media"
               type="file"
-              accept="image/*,video/*"
-              multiple
+              accept="image/*"
               aria-label="Choose a photo or video"
               className="sr-only"
               onChange={handleMediaChange}

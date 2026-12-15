@@ -19,7 +19,7 @@ export const createPostSchema = z.object({
   body: z.string().nonempty({ message: "Post text is required." }).max(5000, {
     message: "Post text must be 5000 characters or fewer.",
   }),
-  privacy: z.enum(["public", "followers", "onlyMe"]),
+  privacy: z.enum(["public", "following", "only_me"]),
 });
 
 export type CreatePostFormValues = z.infer<typeof createPostSchema>;

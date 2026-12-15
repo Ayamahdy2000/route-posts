@@ -5,7 +5,7 @@ export type PostUser = {
   photo: string;
 };
 
-export type PostPrivacy = "public" | "followers" | "onlyMe";
+export type PostPrivacy = "public" | "following" | "only_me";
 
 export type PostComment = {
   _id: string;

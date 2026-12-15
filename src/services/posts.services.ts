@@ -7,10 +7,8 @@ export const getPosts = async (only: String, page: number) => {
   );
   return response.data;
 };
-export const getAllPosts = async ( page: number) => {
-  const response = await api.get(
-    `/posts?&limit=2&page=${page}`,
-  );
+export const getAllPosts = async (page: number) => {
+  const response = await api.get(`/posts?&limit=2&page=${page}`);
   return response.data;
 };
 export const getPostById = async (postId: string) => {
@@ -42,22 +40,11 @@ export const deletePost = async (postId: string) => {
   return response.data;
 };
 
-export const createPost = async (
-  body: string,
-  privacy: PostPrivacy,
-  media: File[],
-) => {
-  const formData = new FormData();
-  formData.append("body", body);
-  formData.append("privacy", privacy);
-  media.forEach((file) => formData.append("media", file));
+export const createPost = async (formData: FormData) => {
   const response = await api.post(`/posts`, formData);
   return response.data;
 };
-export const updatePost = async (postId: string, body: string) => {
-  const formData = new FormData();
-  formData.append("body", body);
-
+export const updatePost = async (postId: string, formData: FormData) => {
   const response = await api.put(`/posts/${postId}`, formData);
   return response.data;
 };
