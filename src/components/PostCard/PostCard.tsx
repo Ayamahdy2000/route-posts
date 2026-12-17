@@ -38,7 +38,7 @@ interface PostCardProps {
 import EditPost from "../EditPost/EditPost";
 
 function PostCard({ post, isDetailsPage = false }: PostCardProps) {
-  const {user} = useContext(UserDataContext);
+  const { user } = useContext(UserDataContext);
 
   const [showComments, setShowComments] = useState(
     post?.topComment ? true : false,
@@ -54,7 +54,9 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
   const [numberOfComments, setNumOfComments] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(false);
   const [isLiked, setIsLiked] = useState<boolean>();
-  const [likesCount, setLikesCount] = useState<number>(post?.likes?.length || 0);
+  const [likesCount, setLikesCount] = useState<number>(
+    post?.likes?.length || 0,
+  );
   const storedUser = localStorage.getItem("user");
   const currentUserId = storedUser ? JSON.parse(storedUser)._id : null;
 
@@ -86,7 +88,11 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
       void fetchComments(1);
     }
   }, [isDetailsPage]);
- 
+  useEffect(() => {
+    if (user && post?.likes) {
+      setIsLiked(post.likes.includes(user._id));
+    }
+  }, [user]);
   if (!post || isDeleted) return null;
   const sharedPost = post.isShare ? post.sharedPost : null;
   const postImage = post.isShare ? null : post.image || post.sharedPost?.image;
@@ -136,7 +142,7 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
   const handleLike = async () => {
     if (!post?.id) return;
     try {
-     const res = await toggleLike(post.id);
+      const res = await toggleLike(post.id);
       setIsLiked(res.data.liked);
       setLikesCount(res.data.likesCount);
     } catch (error) {
@@ -218,11 +224,7 @@ function PostCard({ post, isDetailsPage = false }: PostCardProps) {
       setIsDeleting(false);
     }
   };
-  useEffect(()=>{
-    if(user && post.likes) {
-      setIsLiked(post.likes.includes(user._id));
-    }
-  },[user])
+
   return (
     <>
       {isEditingPost ? (

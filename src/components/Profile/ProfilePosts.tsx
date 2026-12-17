@@ -72,17 +72,12 @@ function ProfilePosts() {
         onPostCreated={() => {
           pageRef.current = 0;
           setPosts([]);
-
-          void fetchPosts();
+          fetchPosts();
         }}
       />
       <div>
         {posts.map((post) => (
-          <PostCard
-            key={post._id}
-            post={post}
-           
-          />
+          <PostCard key={post._id} post={post} />
         ))}
         {isLoading && posts.length === 0 && (
           <>
