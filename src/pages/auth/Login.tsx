@@ -16,7 +16,7 @@ import {
 } from "@heroui/react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod/src/index.js";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   loginSchema,
   type LoginFormData,

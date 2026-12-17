@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext } from "react";
+import { useState, useContext } from "react";
 import { Avatar, Button, ListBox, Select, Spinner } from "@heroui/react";
 import { UserDataContext } from "../../context/UserDataContext.tsx";
 import { PaperPlane, Picture } from "@gravity-ui/icons";
@@ -44,23 +44,12 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
     },
   });
 
-  useEffect(() => {
-    if (!media) {
-      setMediaPreview(null);
-      return;
-    }
-
-    const previewUrl = URL.createObjectURL(media);
-    setMediaPreview(previewUrl);
-
-    return () => URL.revokeObjectURL(previewUrl);
-  }, [media]);
-
   const handleMediaChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
 
     if (file) {
       setMedia(file);
+      setMediaPreview(URL.createObjectURL(file));
     }
 
     event.target.value = "";
@@ -68,6 +57,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
 
   const removeMedia = () => {
     setMedia(null);
+    setMediaPreview(null);
   };
 
   const submitPost = async (data: CreatePostFormValues) => {
@@ -87,6 +77,7 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
       });
 
       setMedia(null);
+      setMediaPreview(null);
 
       toast.success("Post created successfully!", {
         position: "top-right",
@@ -113,7 +104,6 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
       onSubmit={handleSubmit(submitPost)}
       className="mb-5 mx-auto lg:mx-0 w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
     >
-      {/* User information */}
       <div className="flex items-center gap-3">
         <Avatar className="size-12 shrink-0">
           <Avatar.Image
@@ -200,10 +190,8 @@ function CreatePost({ onPostCreated }: { onPostCreated: () => void }) {
         </div>
       )}
 
-      {/* Post actions */}
       <div className="mt-3 flex flex-col justify-between gap-3 border-t border-slate-100 pt-3 md:flex-row md:items-center">
         <div className="flex items-center gap-4">
-          {/* Upload media */}
           <label
             htmlFor="post-media"
             className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 transition hover:text-emerald-600"

@@ -2,12 +2,16 @@ import api from "./api.services";
 
 export const getPosts = async (only: String, page: number) => {
   const response = await api.get(
-    `/posts/feed?only=${only}&limit=2&page=${page}`,
+    `/posts/feed?only=${only}&limit=10&page=${page}`,
   );
   return response.data;
 };
 export const getAllPosts = async (page: number) => {
-  const response = await api.get(`/posts?&limit=2&page=${page}`);
+  const response = await api.get(`/posts?&limit=10&page=${page}`);
+  return response.data;
+};
+export const getSavedPosts = async (page: number) => {
+  const response = await api.get(`/users/bookmarks?limit=10&page=${page}`);
   return response.data;
 };
 export const getPostById = async (postId: string) => {

@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Spinner } from "@heroui/react";
+import PostCardSkeleton from "../../components/PostCard/PostCardSkeleton";
+
 import PostCard from "../../components/PostCard/PostCard";
 import { getPostById } from "../../services/posts.services";
 import type { Post } from "../../types/posts.types";
@@ -24,14 +25,14 @@ function PostPage() {
   useEffect(() => {
     fetchPost();
   }, [postId]);
-  if (isLoading) {
-    return (
-      <Spinner className="mx-auto flex justify-center items-center" size="xl" />
-    );
-  }
+
   return (
     <div className="flex justify-center mt-4">
-      {post && <PostCard post={post} isDetailsPage={true} />}
+      {isLoading && !post ? (
+        <PostCardSkeleton />
+      ) : (
+        <PostCard post={post} isDetailsPage={true} />
+      )}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import ChangePassword from "./pages/ChangePassword/ChangePassword.tsx";
 import NotFound from "./pages/ErrorPages/NotFound.tsx";
+import SavedPosts from "./pages/SavedPosts/SavedPosts.tsx";
 
 import AuthLayout from "./Layout/AuthLayout.tsx";
 import SignUp from "./pages/auth/SignUp.tsx";
@@ -61,7 +62,10 @@ const router = createBrowserRouter(
           path: "profile",
           element: <Profile />,
         },
-
+        {
+          path: "saved-posts",
+          element: <SavedPosts />,
+        },
         {
           path: "posts/:postId",
           element: <PostPage />,

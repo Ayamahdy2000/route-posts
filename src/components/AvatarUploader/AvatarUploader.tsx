@@ -28,7 +28,6 @@ function AvatarUploader({ initialImage, onImageChange }: AvatarUploaderProps) {
 
   return (
     <div className="relative h-36 w-36 shrink-0">
-      {/* Avatar */}
       <div className="group relative h-full w-full overflow-hidden rounded-full border-4 border-white bg-slate-200 shadow-lg">
         {preview ? (
           <img

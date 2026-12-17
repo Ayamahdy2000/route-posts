@@ -113,6 +113,14 @@ function Navbar() {
                 >
                   <Label>Profile</Label>
                 </Dropdown.Item>
+                 <Dropdown.Item
+                  id="saved-posts"
+                  textValue="Saved Posts"
+                  onClick={() => navigate("/saved-posts")}
+                  className=""
+                >
+                  <Label>Saved Posts</Label>
+                </Dropdown.Item>
                 <Dropdown.Item
                   id="change-password"
                   textValue="Change Password"

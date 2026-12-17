@@ -7,7 +7,7 @@ import CommentItem from "./CommentItem";
 type CommentsSectionProps = {
   currentUser: PostUser;
   comments: PostComment[];
-  loading: boolean;
+  isLoading: boolean;
   numberOfComments: boolean;
   onAddComment?: (content: string, image?: File) => void;
   onDeleteComment: (commentId: string) => void;
@@ -18,7 +18,7 @@ type CommentsSectionProps = {
 function CommentsSection({
   currentUser,
   comments,
-  loading = true,
+  isLoading = true,
   numberOfComments = false,
   onAddComment,
   onDeleteComment,
@@ -28,7 +28,7 @@ function CommentsSection({
   return (
     <section className="border-t border-slate-200 bg-slate-50 p-3 sm:p-5">
       {comments.length > 0 ? (
-        <div className="py-4" >
+        <div className="py-4">
           {comments.map((comment) => (
             <CommentItem
               key={comment._id}
@@ -38,7 +38,7 @@ function CommentsSection({
             />
           ))}
         </div>
-      ) : (
+      ) : !isLoading ? (
         <div className="mt-3 flex min-h-56 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 text-center">
           <span className="mb-4 flex size-16 items-center justify-center rounded-full bg-blue-50 text-blue-500">
             <CommentIcon className="size-7" />
@@ -50,11 +50,17 @@ function CommentsSection({
             Be the first to comment.
           </p>
         </div>
+      ) : null}
+
+      {numberOfComments && !isLoading && (
+        <p
+          className="cursor-pointer text-sm text-brand-600"
+          onClick={onLoadMore}
+        >
+          View More Comments
+        </p>
       )}
-      {numberOfComments  && (
-        <p className="cursor-pointer text-sm text-brand-600" onClick={onLoadMore} >View More Comments</p>
-      )}
-      {loading && (
+      {isLoading && (
         <Spinner
           className="mx-auto flex justify-center items-center mt-2"
           size="xl"

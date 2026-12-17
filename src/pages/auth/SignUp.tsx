@@ -20,7 +20,7 @@ import { AuthContext } from "../../context/AuthContext.tsx";
 
 import { useState, useContext } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod/src/index.js";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   signUpSchema,
   type SignUpFormData,
